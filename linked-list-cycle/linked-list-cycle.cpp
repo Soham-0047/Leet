@@ -12,15 +12,26 @@
  */
 class Solution {
 public:
-    bool hasCycle(ListNode *head) {
-       ListNode* fast =  head;
-       ListNode* slow = head;
-
-        while(fast != NULL && fast->next != NULL){
-            slow = slow->next;
-            fast = fast->next->next;
-            if(slow == fast) return true;
+    ListNode *detectCycle(ListNode *head) {
+        //so basically for this we need two pointers slow and fast
+        ListNode* sl = head;
+        ListNode* fa = head;
+        bool boolisCycle = false;
+        //First we need to detect if there is cycle
+        while(fa != NULL && fa->next != NULL){
+            sl = sl->next;
+            fa = fa->next->next;
+            if(sl == fa){
+                boolisCycle = true;
+                break;
+            }
         }
-        return false;  
+        if(!boolisCycle) return NULL;
+        sl = head;
+        while(sl != fa){
+            sl = sl->next;
+            fa = fa->next;
+        }
+        return sl;
     }
 };
