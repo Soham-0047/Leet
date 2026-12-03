@@ -22,6 +22,7 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) {
         //first we have to copr the linked list
+        if(head == NULL) return NULL;
         Node* nh = new Node(head->val);
         Node* oh = head->next;
         Node* tmp = nh;
