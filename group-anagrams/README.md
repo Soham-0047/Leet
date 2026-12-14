@@ -4,7 +4,7 @@
 |---|---|
 | **Difficulty** | 🟡 Medium |
 | **Language** | Cpp |
-| **Solved** | 2026-06-15 |
+| **Solved** | 2026-12-14 |
 | **LeetCode** | [Group Anagrams](https://leetcode.com/problems/group-anagrams/) |
 
 ## Tags
@@ -56,44 +56,35 @@ See [`group-anagrams.cpp`](./group-anagrams.cpp) for the full solution.
 ```cpp
 class Solution {
 public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        int n = strs.size();
+        vector<vector<string>> ans;
+        vector<bool> vis(n, false);
 
+        for (int i = 0; i < n; i++) 
+        {
+            if(vis[i]) continue;
+            vector<string>gr;
+            string s1 = strs[i];
+            sort(s1.begin(), s1.end());
+            gr.push_back(strs[i]);
+            vis[i] =true;
 
-bool checkAnagram(string a, string b){
-    if(a.length() != b.length()) return false;
+            for(int j=i+1;j<n;j++){
 
-    sort(a.begin(),a.end());
-    sort(b.begin(), b.end());
-
-    return a==b;
-}
-    vector<vector<string>> groupAnagrams(vector<string>& v) {
-           int n =  v.size();
-    vector<bool>vis (n, false);
-
-    vector<vector<string>>result;
-
-    for(int i=0;i<n;i++){
-        
-        if(vis[i]) continue;
-
-        vector<string>tmp;
-
-        tmp.push_back(v[i]);
-
-        vis[i] =  true;
-
-        for(int j=i+1;j<n;j++){
-
-            if(!vis[j] && checkAnagram(v[i], v[j])){
-                tmp.push_back(v[j]);
-                vis[j] =  true;
+                if(vis[j]) continue;
+                string s2 = strs[j];
+                sort(s2.begin(),s2.end());
+                if(s1 == s2){
+                 gr.push_back(strs[j]);
+                vis[j] = true;
+                }
             }
+
+            ans.push_back(gr);
         }
 
-        result.push_back(tmp);
-    }
-
-    return result; 
+        return ans;
     }
 };
 ```
